@@ -40,10 +40,15 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         val repository = (application as RemoteAgentApplication).repository
         val allowLocalhost = BuildConfig.DEBUG
+        val allowedDevHosts = setOf(BuildConfig.REMO_API_HOST)
 
         setContent {
             RemoteAgentTheme {
-                RemoteAgentApp(repository = repository, allowLocalhost = allowLocalhost)
+                RemoteAgentApp(
+                    repository = repository,
+                    allowLocalhost = allowLocalhost,
+                    allowedDevHosts = allowedDevHosts,
+                )
             }
         }
     }
@@ -53,6 +58,7 @@ class MainActivity : ComponentActivity() {
 fun RemoteAgentApp(
     repository: com.remomo.agent.repository.RemoteAgentRepository,
     allowLocalhost: Boolean,
+    allowedDevHosts: Set<String>,
 ) {
     val navController = rememberNavController()
     var startDestination by remember { mutableStateOf<String?>(null) }
@@ -74,7 +80,11 @@ fun RemoteAgentApp(
             ) {
                 composable(Routes.SETTINGS) {
                     val vm: SettingsViewModel = viewModel(
-                        factory = SettingsViewModelFactory(repository, allowLocalhost),
+                        factory = SettingsViewModelFactory(
+                            repository,
+                            allowLocalhost,
+                            allowedDevHosts,
+                        ),
                     )
                     SettingsScreen(
                         viewModel = vm,
