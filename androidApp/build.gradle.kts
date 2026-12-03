@@ -14,6 +14,17 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0.0"
+        buildConfigField("String", "REMO_API_HOST", "\"\"")
+        buildConfigField(
+            "String",
+            "REMO_DEFAULT_BASE_URL",
+            "\"\"",
+        )
+        buildConfigField(
+            "String",
+            "REMO_DEFAULT_BEARER_TOKEN",
+            "\"\"",
+        )
     }
 
     buildTypes {

@@ -12,7 +12,11 @@ class RemoteAgentApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         repository = RemoteAgentRepository(
-            settingsStore = AndroidSettingsStore(this),
+            settingsStore = AndroidSettingsStore(
+                context = this,
+                defaultBaseUrl = BuildConfig.REMO_DEFAULT_BASE_URL,
+                defaultBearerToken = BuildConfig.REMO_DEFAULT_BEARER_TOKEN,
+            ),
             recentRunsStore = AndroidRecentRunsStore(this),
         )
     }
