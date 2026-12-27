@@ -20,11 +20,6 @@ android {
             "REMO_DEFAULT_BASE_URL",
             "\"\"",
         )
-        buildConfigField(
-            "String",
-            "REMO_DEFAULT_BEARER_TOKEN",
-            "\"\"",
-        )
     }
 
     buildTypes {
