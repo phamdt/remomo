@@ -12,11 +12,12 @@ import com.remomo.agent.viewmodel.WorkspaceListViewModel
 class SettingsViewModelFactory(
     private val repository: RemoteAgentRepository,
     private val allowLocalhost: Boolean,
+    private val allowedDevHosts: Set<String>,
 ) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(SettingsViewModel::class.java)) {
-            return SettingsViewModel(repository, allowLocalhost) as T
+            return SettingsViewModel(repository, allowLocalhost, allowedDevHosts) as T
         }
         error("Unknown ViewModel: ${modelClass.name}")
     }

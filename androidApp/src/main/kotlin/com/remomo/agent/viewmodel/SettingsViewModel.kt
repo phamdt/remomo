@@ -26,6 +26,7 @@ data class SettingsUiState(
 class SettingsViewModel(
     private val repository: RemoteAgentRepository,
     private val allowLocalhost: Boolean,
+    private val allowedDevHosts: Set<String> = emptySet(),
 ) : ViewModel() {
     private val _state = MutableStateFlow(SettingsUiState())
     val state: StateFlow<SettingsUiState> = _state.asStateFlow()
@@ -51,7 +52,11 @@ class SettingsViewModel(
 
     fun save(onSaved: () -> Unit) {
         val current = _state.value
-        val urlError = InputValidation.validateBaseUrl(current.baseUrl, allowLocalhost)
+        val urlError = InputValidation.validateBaseUrl(
+            current.baseUrl,
+            allowLocalhost,
+            allowedDevHosts,
+        )
         val tokenError = InputValidation.validateToken(current.bearerToken)
         val error = urlError ?: tokenError
         if (error != null) {
@@ -87,7 +92,11 @@ class SettingsViewModel(
             applyToken = current.applyToken,
             saveDrafts = current.saveDrafts,
         )
-        val urlError = InputValidation.validateBaseUrl(settings.baseUrl, allowLocalhost)
+        val urlError = InputValidation.validateBaseUrl(
+            settings.baseUrl,
+            allowLocalhost,
+            allowedDevHosts,
+        )
         val tokenError = InputValidation.validateToken(settings.bearerToken)
         val error = urlError ?: tokenError
         if (error != null) {

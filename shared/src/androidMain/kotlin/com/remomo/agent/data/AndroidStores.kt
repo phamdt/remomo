@@ -11,6 +11,7 @@ import kotlinx.serialization.json.Json
 
 class AndroidSettingsStore(
     context: Context,
+    private val defaultBaseUrl: String = "",
 ) : SettingsStore {
     private val prefs: SharedPreferences = EncryptedSharedPreferences.create(
         context,
@@ -24,7 +25,7 @@ class AndroidSettingsStore(
 
     override suspend fun load(): AppSettings = withContext(Dispatchers.IO) {
         AppSettings(
-            baseUrl = prefs.getString(KEY_BASE_URL, "").orEmpty(),
+            baseUrl = prefs.getString(KEY_BASE_URL, "").orEmpty().ifBlank { defaultBaseUrl },
             bearerToken = prefs.getString(KEY_BEARER_TOKEN, "").orEmpty(),
             applyToken = prefs.getString(KEY_APPLY_TOKEN, "").orEmpty(),
             saveDrafts = prefs.getBoolean(KEY_SAVE_DRAFTS, false),

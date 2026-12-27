@@ -24,6 +24,17 @@ class InputValidationTest {
     }
 
     @Test
+    fun allowsConfiguredDevServerHostInDebug() {
+        assertNull(
+            InputValidation.validateBaseUrl(
+                "http://192.0.2.10:8080",
+                allowLocalhost = true,
+                allowedDevHosts = setOf("192.0.2.10"),
+            ),
+        )
+    }
+
+    @Test
     fun validatesBaseRefCharacters() {
         assertNull(InputValidation.validateBaseRef("main"))
         assertEquals(
